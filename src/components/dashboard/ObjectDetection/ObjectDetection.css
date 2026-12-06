@@ -1,0 +1,503 @@
+/* ObjectDetection.css — тёмная тема VISIO */
+
+.yoloContainer {
+  width: 100%;
+}
+
+.yoloHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.yoloSubtitle {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.serverStatus {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--pill);
+  background: var(--card);
+  border: 1px solid var(--border);
+  font-size: 13px;
+}
+
+.statusDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted-2);
+  flex-shrink: 0;
+}
+
+.statusDot.online,
+.statusDot.active {
+  background: var(--success);
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+}
+
+.statusDot.offline {
+  background: var(--danger);
+}
+
+.statusDot.checking {
+  background: #facc15;
+  animation: od-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes od-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.statusText {
+  color: var(--text);
+}
+
+.refreshBtn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 14px;
+}
+
+.errorMessage {
+  margin-bottom: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: #fecaca;
+  font-size: 14px;
+}
+
+/* ===== Сетка: управление | превью | результаты ===== */
+.yoloContent {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.previewArea {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+/* ===== Панель управления ===== */
+.controlPanel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.tabSelector {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--pill);
+}
+
+.tabButton {
+  flex: 1;
+  padding: 8px 10px;
+  border: none;
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.tabButton:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.tabButton.active {
+  background: var(--text);
+  color: #0b0c0e;
+}
+
+.tabButton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tabContent {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.uploadSection,
+.cameraSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inputLabel {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fileInput {
+  width: 100%;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.fileInput::file-selector-button {
+  margin-right: 10px;
+  padding: 9px 16px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-strong);
+  background: var(--card-2);
+  color: var(--text);
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.fileInput:disabled {
+  opacity: 0.5;
+}
+
+.inputHint,
+.cameraHint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted-2);
+  line-height: 1.5;
+}
+
+.cameraStatus {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.thresholdRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.thresholdRow label {
+  width: 100%;
+}
+
+.thresholdRow input[type='range'] {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.thresholdRow strong {
+  color: var(--text);
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+
+.resetButton {
+  width: 100%;
+  padding: 10px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.resetButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.resetButton:disabled {
+  opacity: 0.5;
+}
+
+/* ===== Превью ===== */
+.canvasWrapper {
+  position: relative;
+  min-height: 460px;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 14px;
+  transition: border-color 0.15s ease;
+}
+
+.canvasWrapper.dragOver {
+  border: 1px dashed var(--accent);
+  background-color: rgba(143, 195, 255, 0.05);
+}
+
+.previewCanvas {
+  max-width: 100%;
+  max-height: 560px;
+  border-radius: var(--radius-sm);
+  display: block;
+}
+
+.liveWrapper {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.liveVideo {
+  max-width: 100%;
+  max-height: 560px;
+  display: block;
+}
+
+.liveOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.processingOverlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(11, 12, 14, 0.7);
+  backdrop-filter: blur(4px);
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 3px solid var(--border-strong);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: od-spin 0.8s linear infinite;
+}
+
+@keyframes od-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.processingText {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.emptyState {
+  text-align: center;
+  color: var(--muted);
+  max-width: 320px;
+}
+
+.emptyIcon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: var(--card-2);
+  border: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.emptyText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== Результаты ===== */
+.resultsPanel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+}
+
+.resultsTitle {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.resultsStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.statItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.statLabel {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.statValue {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.classSummary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.classChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-strong);
+  font-size: 12px;
+}
+
+.classChipDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.detectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.detectionItem {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.detectionHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.detectionClass {
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.detectionConfidence {
+  color: var(--muted);
+}
+
+.detectionBar {
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.detectionFill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.noDetections {
+  text-align: center;
+  padding: 24px 8px;
+  color: var(--muted);
+}
+
+.noDetectionsIcon {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+
+.noDetectionsText {
+  margin: 0;
+  font-size: 13px;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 1280px) {
+  .previewArea {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .yoloContent {
+    grid-template-columns: 1fr;
+  }
+
+  .canvasWrapper {
+    min-height: 300px;
+  }
+}

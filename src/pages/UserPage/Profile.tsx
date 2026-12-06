@@ -1,7 +1,8 @@
+import type { User } from '../../types/user';
 import { Profile } from '../../components/Profile/Profile'
 
 interface ProfilePageProps {
-  user: any;
+  user: User | null;
   onLogout: () => void;
 }
 

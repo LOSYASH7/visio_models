@@ -1,19 +1,21 @@
+import { TOKEN_KEY } from '../config';
+
 const TokenManager = {
   setToken: (token: string) => {
-    localStorage.setItem('authToken', token);
+    localStorage.setItem(TOKEN_KEY, token);
   },
 
   getToken: () => {
-    return localStorage.getItem('authToken');
+    return localStorage.getItem(TOKEN_KEY);
   },
 
   removeToken: () => {
-    localStorage.removeItem('authToken');
+    localStorage.removeItem(TOKEN_KEY);
   },
 
   // Проверка валидности токена
   isValid: () => {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem(TOKEN_KEY);
     if (!token) return false;
     
     try {
@@ -27,7 +29,7 @@ const TokenManager = {
 
   // Получение данных пользователя из токена
   getUserFromToken: () => {
-    const token = localStorage.getItem('authToken');
+    const token = localStorage.getItem(TOKEN_KEY);
     if (!token) return null;
     
     try {
