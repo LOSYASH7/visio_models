@@ -1,3 +1,4 @@
+import type { User } from '../../types/user';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -6,7 +7,7 @@ import TokenManager from '../../utils/token';
 import styles from './Auth.module.css';
 
 interface AuthProps {
-  onLogin: (user: any, token: string) => void;
+  onLogin: (user: User, token: string) => void;
   isLoading?: boolean;
 }
 
@@ -35,14 +36,14 @@ const Auth: React.FC<AuthProps> = ({ onLogin, isLoading = false }) => {
         const userData = TokenManager.getUserFromToken();
         if (userData) {
           onLogin(userData, result.token);
-          navigate('/profile');
+          navigate('/dashboard');
         } else {
           alert(t('auth:errors.userDataError'));
         }
       } else {
         alert(`${t('common:error')}: ${result.description}`);
       }
-    } catch (error) {
+    } catch {
       alert(t('auth:errors.loginError'));
     } finally {
       setIsSubmitting(false);

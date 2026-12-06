@@ -1,13 +1,13 @@
+import type { User } from '../../types/user';
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import YOLOComponent from '../../components/dushboard/ML/YOLOComponent';
+import ObjectDetection from '../../components/dashboard/ObjectDetection/ObjectDetection';
 import ProfilePage from '../UserPage/Profile';
 import DocumentsPage from '../Document/DocumentsPage'; // 👈 импортируем страницу документов
 import './DashboardPage.css';
 
 interface DashboardPageProps {
-  user: any;
+  user: User | null;
   onLogout: () => void;
 }
 
@@ -15,7 +15,6 @@ interface DashboardPageProps {
 type DashboardTab = 'home' | 'yolo' | 'profile' | 'analytics' | 'settings' | 'documents';
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout }) => {
-  const navigate = useNavigate();
   const { t } = useTranslation(['dashboard', 'common']);
   const [activeTab, setActiveTab] = useState<DashboardTab>('home');
 
@@ -30,16 +29,16 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout }) 
             </p>
             <div className="quick-stats">
               <div className="stat-card">
-                <h3>📊 {t('dashboard:home.totalProjects')}</h3>
-                <p className="stat-number">12</p>
+                <h3>🎯 {t('dashboard:home.classes')}</h3>
+                <p className="stat-number">80</p>
               </div>
               <div className="stat-card">
-                <h3>✅ {t('dashboard:home.completed')}</h3>
-                <p className="stat-number">8</p>
+                <h3>💻 {t('dashboard:home.inBrowser')}</h3>
+                <p className="stat-number">100%</p>
               </div>
               <div className="stat-card">
-                <h3>⏳ {t('dashboard:home.inProgress')}</h3>
-                <p className="stat-number">4</p>
+                <h3>🔒 {t('dashboard:home.uploads')}</h3>
+                <p className="stat-number">0</p>
               </div>
             </div>
             <div className="quick-actions">
@@ -56,7 +55,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout }) 
           </div>
         );
       case 'yolo':
-        return <YOLOComponent user={user} />;
+        return <ObjectDetection />;
       case 'profile':
         return <ProfilePage user={user} onLogout={onLogout} />;
       case 'analytics':
@@ -87,7 +86,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout }) 
           <h2 className="sidebar-title">🚀 Dashboard</h2>
           <div className="user-info">
             <p className="user-email">{user?.email}</p>
-            <p className="user-role">{user?.role || 'USER'}</p>
+            <p className="user-role">{user?.isGuest ? t('dashboard:guest') : user?.role || 'USER'}</p>
           </div>
         </div>
 

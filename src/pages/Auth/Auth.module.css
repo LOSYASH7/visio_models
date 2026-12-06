@@ -53,3 +53,34 @@
     order: 2;
   }
 }
+
+/* Гостевой вход (демо без бэкенда) */
+.guestBlock {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e0e0e0;
+  text-align: center;
+}
+
+.guestBtn {
+  width: 100%;
+  padding: 0.875rem;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guestBtn:hover {
+  background: #000000;
+  color: #ffffff;
+}
+
+.guestHint {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: #777777;
+}

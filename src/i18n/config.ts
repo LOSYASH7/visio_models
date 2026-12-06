@@ -1,6 +1,9 @@
 export const i18nConfig = {
     fallbackLng: 'en',
     supportedLngs: ['en', 'ru'],
+    // ru-RU, en-US и т.п. сводим к ru / en
+    nonExplicitSupportedLngs: true,
+    load: 'languageOnly' as const,
     defaultNS: 'common',
 
     detection: {
@@ -9,14 +12,14 @@ export const i18nConfig = {
     },
 
     backend: {
-        loadPath: '/locales/{{lng}}/{{ns}}.json ',
+        loadPath: '/locales/{{lng}}/{{ns}}.json',
     },
 
     interpolation: {
         escapeValue: false,
     },
 
-    debug: process.env.NODE_ENV === 'development',
+    debug: import.meta.env.DEV,
 
-    ns: ['common', 'auth', 'profile', 'validation'],
+    ns: ['common', 'auth', 'profile', 'dashboard'],
 };

@@ -1,10 +1,10 @@
+import type { User } from '../../types/user';
 // RegisterPage.tsx
-import React from 'react';
 import Register from '../../components/Auth/Register';
 import styles from './Auth.module.css'; // тот же модуль, что и у AuthPage
 
 interface RegisterPageProps {
-  onLogin: (user: any, token: string) => void;
+  onLogin: (user: User, token: string) => void;
 }
 
 export const RegisterPage = ({ onLogin }: RegisterPageProps) => {
