@@ -3,7 +3,7 @@
   "guest": "Guest (demo)",
   "nav": {
     "home": "Home",
-    "yolo": "Object detection",
+    "yolo": "Detection",
     "profile": "Profile",
     "documents": "Documents",
     "analytics": "Analytics",
@@ -18,14 +18,35 @@
     "settings": "Settings"
   },
   "home": {
-    "welcome": "Welcome to VISIO",
-    "greeting": "Hello",
-    "classes": "Object classes",
-    "inBrowser": "Runs in your browser",
-    "uploads": "Images sent to a server",
+    "hello": "Hi",
+    "images": "Images analysed",
+    "objects": "Objects found",
+    "today": "today",
+    "topClasses": "Top classes",
+    "objectsShort": "objects",
+    "other": "Other",
     "quickActions": "Quick actions",
-    "startYOLO": "Detect objects",
-    "editProfile": "Open profile"
+    "actionPhoto": "Photo",
+    "actionCamera": "Camera",
+    "actionDocs": "Documents",
+    "heroTitle": "Total objects detected",
+    "confidence": "Avg confidence",
+    "speed": "Avg speed",
+    "byDay": "Detections by day",
+    "last7": "Last 7 days",
+    "history": "Recent detections",
+    "filter": {
+      "all": "All",
+      "image": "Photo",
+      "camera": "Camera"
+    },
+    "noHistory": "No detections yet",
+    "nothing": "Nothing found",
+    "classesShort": "classes",
+    "offline": "runs offline",
+    "sample": "Sample data",
+    "sampleHint": "Detect your first photo and your own stats will show up here.",
+    "startYOLO": "Detect objects"
   },
   "analytics": {
     "title": "Analytics",
@@ -33,7 +54,12 @@
   },
   "settings": {
     "title": "Settings",
-    "comingSoon": "Coming soon."
+    "language": "Language",
+    "languageHint": "Interface language",
+    "history": "Detection history",
+    "historyHint": "Stored only in this browser",
+    "clear": "Clear history",
+    "cleared": "Cleared"
   },
   "detection": {
     "title": "Object detection",
@@ -62,5 +88,35 @@
     "time": "Inference time",
     "model": "Model",
     "nothing": "Nothing found yet"
+  },
+  "documents": {
+    "title": "Documents",
+    "guestNotice": "Guest mode: these are demo documents. Upload and delete work after signing in with the backend running.",
+    "search": "Search documents",
+    "allStatuses": "All statuses",
+    "status": {
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived"
+    },
+    "sortDate": "By date",
+    "sortTitle": "By title",
+    "desc": "Newest first",
+    "asc": "Oldest first",
+    "perPage": "page",
+    "loading": "Loading…",
+    "col": {
+      "title": "Document",
+      "status": "Status",
+      "date": "Created",
+      "owner": "Owner",
+      "file": "File",
+      "actions": "Actions"
+    },
+    "download": "Download",
+    "upload": "Upload",
+    "delete": "Delete",
+    "empty": "No documents found",
+    "confirmDelete": "Delete this document?"
   }
 }

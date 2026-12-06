@@ -1,220 +1,228 @@
-/* Register.module.css */
+/* Формы входа и регистрации — тёмная тема VISIO */
+.authContainer,
 .pageWrapper {
   width: 100%;
-  padding: 0;
-  background: #ffffff;
-  border: none;
-  box-shadow: none;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .card {
   width: 100%;
-  max-width: 800px;
-  padding: 2rem;
-  background: white;
-  border-radius: 0;
+}
+
+.authHeader {
+  margin-bottom: 1.75rem;
 }
 
 .title {
-  font-size: 1.5rem;
+  margin: 0 0 0.35rem;
+  font-size: 30px;
   font-weight: 600;
-  color: #000000;
-  margin-bottom: 0.5rem;
-  text-align: left;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .subtitle {
-  color: #666666;
-  font-size: 0.9rem;
-  font-weight: 400;
-  margin-bottom: 2rem;
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.authHeader .subtitle {
+  margin: 0;
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
+  gap: 1rem;
 }
 
 .formColumns {
-  display: flex;
-  gap: 2rem;
-  margin-bottom: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
 }
 
 .column {
-  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 6px;
 }
 
 .label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #333333;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 .input,
 .select {
-  padding: 0.875rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  background: white;
-  color: #000000;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  font-size: 14.5px;
+  outline: none;
+  transition: border-color 0.15s ease;
   width: 100%;
-  box-sizing: border-box;
 }
 
 .input:focus,
 .select:focus {
-  outline: none;
-  border-color: #000000;
+  border-color: var(--accent);
 }
 
 .input::placeholder {
-  color: #999999;
+  color: var(--muted-2);
 }
 
-.select {
+.input:disabled {
+  opacity: 0.6;
+}
+
+.options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
   cursor: pointer;
+}
+
+.remember input[type='checkbox'] {
+  accent-color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+
+.forgotLink {
+  color: var(--muted);
+}
+
+.forgotLink:hover {
+  color: var(--text);
+}
+
+.submitBtn {
+  height: 48px;
+  margin-top: 0.25rem;
+  border-radius: var(--pill);
+  border: none;
+  background: var(--text);
+  color: #0b0c0e;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  width: 100%;
+}
+
+.submitBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  padding: 0 1rem;
+}
+
+.socialAuth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
 }
 
 .socialColumn {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  margin-top: auto;
+  gap: 6px;
 }
 
 .socialLabel {
-  font-size: 0.85rem;
-  color: #999999;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
+  font-size: 12px;
+  color: var(--muted-2);
 }
 
 .socialBtn {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 0.75rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  background: white;
-  color: #666666;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  font-size: 0.9rem;
+  gap: 0.6rem;
+  height: 46px;
+  border-radius: var(--pill);
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
   font-weight: 500;
+  cursor: pointer;
   width: 100%;
+  transition: background 0.15s ease;
 }
 
-.socialBtn:hover:not(:disabled) {
-  border-color: #000000;
-  color: #000000;
-}
-
-.socialBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.socialBtn:hover {
+  background: rgba(255, 255, 255, 0.05);
 }
 
 .terms {
   display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  font-size: 0.9rem;
-  color: #666666;
-  margin: 1.5rem 0;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
-.terms input[type="checkbox"] {
-  width: 18px;
-  height: 18px;
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  margin: 0;
-  flex-shrink: 0;
-  cursor: pointer;
-}
-
-.terms span {
-  line-height: 1.4;
-}
-
-.link {
-  color: #000000;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.link:hover {
-  text-decoration: underline;
-}
-
-.submitBtn {
-  background: #000000;
-  color: white;
-  border: none;
-  padding: 0.875rem;
-  border-radius: 0;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  margin-top: 0.5rem;
-  width: 100%;
-}
-
-.submitBtn:hover:not(:disabled) {
-  background: #333333;
-}
-
-.submitBtn:disabled {
-  background: #999999;
-  cursor: not-allowed;
+.terms input[type='checkbox'] {
+  accent-color: var(--accent);
 }
 
 .signupLink {
   text-align: center;
-  font-size: 0.9rem;
-  color: #666666;
-  margin: 1.5rem 0 0 0;
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 1rem 0 0;
 }
 
-@media (max-width: 768px) {
+.link {
+  color: var(--text);
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
   .formColumns {
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  
-  .card {
-    padding: 1.5rem;
-    margin: 1rem;
-  }
-  
-  .title {
-    font-size: 1.3rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .socialColumn {
-    margin-top: 1rem;
+    grid-template-columns: 1fr;
   }
 }
