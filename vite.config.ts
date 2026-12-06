@@ -10,4 +10,8 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // TensorFlow.js грузится отдельным чанком только на вкладке распознавания
+    chunkSizeWarningLimit: 1500,
+  },
 })

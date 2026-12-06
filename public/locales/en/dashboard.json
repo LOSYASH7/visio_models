@@ -1,0 +1,66 @@
+{
+  "subtitle": "Object detection and document management",
+  "guest": "Guest (demo)",
+  "nav": {
+    "home": "Home",
+    "yolo": "Object detection",
+    "profile": "Profile",
+    "documents": "Documents",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "titles": {
+    "home": "Home",
+    "yolo": "Object detection",
+    "profile": "Profile",
+    "documents": "Documents",
+    "analytics": "Analytics",
+    "settings": "Settings"
+  },
+  "home": {
+    "welcome": "Welcome to VISIO",
+    "greeting": "Hello",
+    "classes": "Object classes",
+    "inBrowser": "Runs in your browser",
+    "uploads": "Images sent to a server",
+    "quickActions": "Quick actions",
+    "startYOLO": "Detect objects",
+    "editProfile": "Open profile"
+  },
+  "analytics": {
+    "title": "Analytics",
+    "comingSoon": "Coming soon."
+  },
+  "settings": {
+    "title": "Settings",
+    "comingSoon": "Coming soon."
+  },
+  "detection": {
+    "title": "Object detection",
+    "subtitle": "COCO-SSD model running right in your browser with TensorFlow.js. Images never leave your device.",
+    "modelLoading": "Loading model…",
+    "modelReady": "Model ready",
+    "modelFailed": "Model failed to load",
+    "modelError": "Could not load the model. Check your internet connection and try again.",
+    "retry": "Try again",
+    "detectError": "Detection failed",
+    "notImage": "This file is not an image",
+    "tooLarge": "Image is too large (max 10 MB)",
+    "cameraError": "No access to the camera. Allow camera permission in the browser.",
+    "uploadTab": "Image",
+    "cameraTab": "Live camera",
+    "selectImage": "Choose an image",
+    "uploadHint": "Or drag and drop it onto the preview area. JPG, PNG, WebP up to 10 MB.",
+    "cameraActive": "Camera is on",
+    "cameraHint": "Objects are detected on every frame in real time.",
+    "threshold": "Min. confidence",
+    "reset": "Reset",
+    "processing": "Detecting…",
+    "empty": "Upload a photo to find people, cars, animals and 77 more object types",
+    "results": "Results",
+    "found": "Objects found",
+    "time": "Inference time",
+    "model": "Model",
+    "nothing": "Nothing found yet"
+  }
+}

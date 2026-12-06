@@ -1,3 +1,4 @@
+import type { User } from '../../types/user';
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -17,7 +18,7 @@ interface UserProfile {
 }
 
 interface ProfileProps {
-  user: any;
+  user: User | null;
   onLogout: () => void;
 }
 
@@ -35,7 +36,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onLogout }) => {
         username: user.username || '',
         email: user.email || '',
         companyName: user.companyName || '',
-        role: user.role || 'CANDIDATE'
+        role: (user.role as UserProfile['role']) || 'CANDIDATE'
       });
     }
   }, [user]);
@@ -85,7 +86,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onLogout }) => {
     }
   };
 
-  const getRoleDisplay = (role: string) => {
+  const getRoleDisplay = (role?: string) => {
     switch (role) {
       case 'CANDIDATE': return `👤 ${t('profile:roles.candidate')}`;
       case 'HR': return `💼 ${t('profile:roles.hr')}`;
@@ -94,7 +95,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onLogout }) => {
     }
   };
 
-  const getRoleText = (role: string) => {
+  const getRoleText = (role?: string) => {
     switch (role) {
       case 'CANDIDATE': return t('profile:roles.candidate');
       case 'HR': return t('profile:roles.hr');
@@ -131,7 +132,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, onLogout }) => {
           {/* Аватар и основная информация */}
           <div className={styles.avatarSection}>
             <div className={styles.avatar}>
-              {user.avatar ? (
+              {typeof user.avatar === 'string' ? (
                 <img src={user.avatar} alt="Avatar" className={styles.avatarImage} />
               ) : (
                 <div className={styles.avatarPlaceholder}>

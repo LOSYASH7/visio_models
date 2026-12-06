@@ -1,3 +1,4 @@
+import type { User } from '../../types/user';
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +17,7 @@ interface RegisterFormData {
 }
 
 interface RegisterProps {
-  onLogin: (user: any, token: string) => void;
+  onLogin: (user: User, token: string) => void;
 }
 
 const Register: React.FC<RegisterProps> = ({ onLogin }) => {
