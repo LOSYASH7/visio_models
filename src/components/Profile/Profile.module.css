@@ -1,64 +1,52 @@
-/* Profile.module.css - Minimalist design */
-
+/* Профиль — тёмная тема VISIO */
 .profile {
   width: 100%;
-  min-height: 100vh;
-  background: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 2rem 1rem;
 }
 
 .profileContainer {
-  width: 100%;
-  max-width: 480px;
-  padding: 0;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  max-width: 980px;
 }
 
 .header {
-  margin-bottom: 2rem;
-  text-align: left;
+  display: none; /* заголовок страницы уже есть в шапке дашборда */
 }
 
 .title {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #000000;
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
 .subtitle {
-  color: #666666;
-  font-size: 0.9rem;
-  font-weight: 400;
+  margin: 0;
+  color: var(--muted);
 }
 
 .profileContent {
-  display: flex;
-  flex-direction: column;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 14px;
+  align-items: start;
 }
 
 .avatarSection {
+  background:
+    radial-gradient(140% 120% at 100% 100%, rgba(143, 195, 255, 0.45), transparent 60%),
+    linear-gradient(160deg, #1b2230 0%, #24324a 60%, #4f6f9e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-lg);
+  padding: 28px 22px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
-  padding: 1.5rem;
-  background: #fafafa;
-  border: 1px solid #e0e0e0;
-  margin-bottom: 1rem;
+  text-align: center;
+  gap: 14px;
 }
 
 .avatar {
-  width: 64px;
-  height: 64px;
+  width: 96px;
+  height: 96px;
   border-radius: 50%;
   overflow: hidden;
-  flex-shrink: 0;
+  border: 3px solid rgba(255, 255, 255, 0.25);
 }
 
 .avatarImage {
@@ -70,456 +58,167 @@
 .avatarPlaceholder {
   width: 100%;
   height: 100%;
-  background: #000000;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: white;
-  font-size: 1.25rem;
-  font-weight: 500;
+  background: linear-gradient(135deg, #cfe6ff, #6aa8ff);
+  color: #0b0c0e;
+  font-size: 36px;
+  font-weight: 700;
 }
 
 .userInfo {
-  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
 }
 
 .userName {
-  font-size: 1.1rem;
+  margin: 0;
+  font-size: 20px;
   font-weight: 600;
-  color: #000000;
-  margin-bottom: 0.25rem;
 }
 
 .userRole {
-  font-size: 0.85rem;
-  color: #666666;
-  margin-bottom: 0.25rem;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: var(--pill);
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12.5px;
 }
 
 .userSince {
-  font-size: 0.8rem;
-  color: #999999;
+  margin: 0;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.65);
 }
 
 .formSection {
-  background: transparent;
-  border: none;
-  padding: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
 }
 
-/* Форма редактирования */
+.viewForm,
 .editForm {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 18px;
+}
+
+.infoGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.infoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  min-width: 0;
+}
+
+.infoLabel {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.infoValue {
+  font-size: 14.5px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .inputGroup {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 6px;
 }
 
 .label {
-  font-size: 0.9rem;
-  font-weight: 500;
-  color: #333333;
+  font-size: 12.5px;
+  color: var(--muted);
 }
 
 .input {
-  padding: 0.875rem;
-  border: 1px solid #e0e0e0;
-  border-radius: 0;
-  background: white;
-  color: #000000;
-  font-size: 0.9rem;
-  transition: all 0.2s ease;
-  width: 100%;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-soft);
+  color: var(--text);
+  font-size: 14px;
+  outline: none;
 }
 
 .input:focus {
-  outline: none;
-  border-color: #000000;
-}
-
-.input::placeholder {
-  color: #999999;
-}
-
-.input:disabled {
-  background: #f5f5f5;
-  cursor: not-allowed;
+  border-color: var(--accent);
 }
 
 .select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 1rem center;
-  background-size: 16px;
   cursor: pointer;
-  padding-right: 2.5rem;
 }
 
-.select option {
-  background: white;
-  color: #000000;
-}
-
+.viewActions,
 .formActions {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.editBtn,
+.saveBtn,
+.cancelBtn,
+.logoutBtn {
+  padding: 11px 20px;
+  border-radius: var(--pill);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid transparent;
+  font-family: inherit;
+}
+
+.editBtn,
+.saveBtn {
+  background: var(--text);
+  color: #0b0c0e;
 }
 
 .cancelBtn {
-  flex: 1;
-  padding: 0.875rem;
-  border: 1px solid #e0e0e0;
-  background: white;
-  color: #666666;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 0;
-}
-
-.cancelBtn:hover:not(:disabled) {
-  border-color: #000000;
-  color: #000000;
-}
-
-.cancelBtn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
-.saveBtn {
-  flex: 1;
-  padding: 0.875rem;
-  border: none;
-  background: #000000;
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 0;
-}
-
-.saveBtn:hover:not(:disabled) {
-  background: #333333;
-}
-
-.saveBtn:disabled {
-  background: #999999;
-  cursor: not-allowed;
-}
-
-/* Форма просмотра */
-.viewForm {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.infoGrid {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.infoItem {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid #f0f0f0;
-}
-
-.infoLabel {
-  font-size: 0.9rem;
-  color: #666666;
-  font-weight: 500;
-  flex-shrink: 0;
-  width: 120px;
-}
-
-.infoValue {
-  font-size: 0.9rem;
-  color: #000000;
-  font-weight: 400;
-  text-align: right;
-  flex: 1;
-  word-break: break-word;
-}
-
-.viewActions {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.editBtn {
-  flex: 1;
-  padding: 0.875rem;
-  border: 1px solid #000000;
-  background: #000000;
-  color: white;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 0;
-}
-
-.editBtn:hover {
-  background: #333333;
+  background: transparent;
+  color: var(--text);
+  border-color: var(--border-strong);
 }
 
 .logoutBtn {
-  flex: 1;
-  padding: 0.875rem;
-  border: 1px solid #e0e0e0;
-  background: white;
-  color: #666666;
-  font-size: 0.9rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 15px;
+  background: transparent;
+  color: var(--danger);
+  border-color: rgba(248, 113, 113, 0.3);
 }
 
-.logoutBtn:hover {
-  border-color: #000000;
-  color: #000000;
+.editBtn:disabled,
+.saveBtn:disabled,
+.cancelBtn:disabled {
+  opacity: 0.5;
 }
 
-.homeBtn {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  padding: 0.5rem 1rem;
-  border: 1px solid #e0e0e0;
-  background: white;
-  color: #666666;
-  font-size: 0.85rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 0;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.homeBtn:hover {
-  border-color: #000000;
-  color: #000000;
-}
-
-/* Сообщения */
 .error {
-  text-align: center;
-  padding: 1.5rem;
-  color: #666666;
-  font-size: 0.9rem;
-  background: #fafafa;
-  border: 1px solid #e0e0e0;
-  margin-bottom: 1rem;
+  color: var(--danger);
+  margin-bottom: 12px;
 }
 
-/* Индикатор загрузки */
-.loading {
-  text-align: center;
-  padding: 2rem;
-  color: #666666;
-  font-size: 0.9rem;
-}
-
-/* Адаптивность */
-@media (max-width: 768px) {
-  .profile {
-    padding: 1rem;
-  }
-  
-  .profileContainer {
-    max-width: 100%;
-  }
-  
-  .avatarSection {
-    flex-direction: column;
-    text-align: center;
-    gap: 1rem;
-    padding: 1rem;
-  }
-  
-  .avatar {
-    width: 80px;
-    height: 80px;
-  }
-  
-  .userInfo {
-    text-align: center;
-  }
-  
-  .infoItem {
-    flex-direction: column;
-    gap: 0.25rem;
-    align-items: flex-start;
-  }
-  
-  .infoLabel {
-    width: 100%;
-  }
-  
-  .infoValue {
-    text-align: left;
-    width: 100%;
-  }
-  
-  .formActions,
-  .viewActions {
-    flex-direction: column;
-  }
-  
-  .homeBtn {
-    position: relative;
-    top: 0;
-    right: 0;
-    width: 100%;
-    margin-top: 1rem;
-    justify-content: center;
-  }
-  
-  .header {
-    position: relative;
-    padding-bottom: 3.5rem;
-  }
-}
-
-/* Темная тема */
-@media (prefers-color-scheme: dark) {
-  .profile {
-    background: #121212;
-  }
-  
-  .title {
-    color: #ffffff;
-  }
-  
-  .subtitle {
-    color: #b0b0b0;
-  }
-  
-  .avatarSection {
-    background: #1e1e1e;
-    border-color: #333333;
-  }
-  
-  .userName {
-    color: #ffffff;
-  }
-  
-  .userRole {
-    color: #b0b0b0;
-  }
-  
-  .userSince {
-    color: #808080;
-  }
-  
-  .label {
-    color: #e0e0e0;
-  }
-  
-  .input {
-    background: #1e1e1e;
-    border-color: #333333;
-    color: #ffffff;
-  }
-  
-  .input:focus {
-    border-color: #ffffff;
-  }
-  
-  .input::placeholder {
-    color: #808080;
-  }
-  
-  .select {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23e0e0e0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  }
-  
-  .infoLabel {
-    color: #b0b0b0;
-  }
-  
-  .infoValue {
-    color: #ffffff;
-  }
-  
-  .infoItem {
-    border-bottom-color: #333333;
-  }
-  
-  .cancelBtn {
-    background: #1e1e1e;
-    border-color: #333333;
-    color: #e0e0e0;
-  }
-  
-  .cancelBtn:hover:not(:disabled) {
-    border-color: #ffffff;
-    color: #ffffff;
-  }
-  
-  .saveBtn {
-    background: #ffffff;
-    color: #000000;
-  }
-  
-  .saveBtn:hover:not(:disabled) {
-    background: #e0e0e0;
-  }
-  
-  .editBtn {
-    background: #ffffff;
-    color: #000000;
-    border-color: #ffffff;
-    border-radius: 15px;
-  }
-  
-  .editBtn:hover {
-    background: #e0e0e0;
-  }
-  
-  .logoutBtn {
-    background: #1e1e1e;
-    border-color: #333333;
-    color: #e0e0e0;
-  }
-  
-  .logoutBtn:hover {
-    border-color: #ffffff;
-    color: #ffffff;
-  }
-  
-  .homeBtn {
-    background: #1e1e1e;
-    border-color: #333333;
-    color: #e0e0e0;
-  }
-  
-  .homeBtn:hover {
-    border-color: #ffffff;
-    color: #ffffff;
-  }
-  
-  .error {
-    background: #1e1e1e;
-    border-color: #333333;
-    color: #b0b0b0;
+@media (max-width: 860px) {
+  .profileContent,
+  .infoGrid {
+    grid-template-columns: 1fr;
   }
 }

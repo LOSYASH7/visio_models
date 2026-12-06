@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { DetectedObject, ObjectDetection as CocoModel } from '@tensorflow-models/coco-ssd';
+import { addToHistory } from '../../../utils/detectionHistory';
 import './ObjectDetection.css';
 
 type Mode = 'upload' | 'camera';
@@ -15,7 +16,7 @@ interface Detection {
 
 const MAX_IMAGE_SIDE = 960;
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
-const COLORS = ['#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', '#008080', '#f032e6', '#9a6324'];
+const COLORS = ['#7cc4ff', '#f0a6ff', '#9be3c2', '#ffd38a', '#b9b6ff', '#ff9f9f', '#8ee6f0', '#e6f08e'];
 
 // Модель грузится один раз и переиспользуется между открытиями вкладки
 let modelPromise: Promise<CocoModel> | null = null;
@@ -67,14 +68,14 @@ function drawBoxes(ctx: CanvasRenderingContext2D, detections: Detection[]) {
     ctx.strokeRect(x, y, w, h);
     ctx.fillStyle = color;
     ctx.fillRect(x, labelY, textW, textH);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#0b0c0e';
     ctx.fillText(text, x + 5, labelY + 4);
   }
 }
 
-const ObjectDetection = () => {
+const ObjectDetection = ({ initialMode = 'upload' }: { initialMode?: Mode }) => {
   const { t } = useTranslation('dashboard');
-  const [mode, setMode] = useState<Mode>('upload');
+  const [mode, setMode] = useState<Mode>(initialMode);
   const [modelStatus, setModelStatus] = useState<ModelStatus>('loading');
   const [processing, setProcessing] = useState(false);
   const [detections, setDetections] = useState<Detection[]>([]);
@@ -91,6 +92,8 @@ const ObjectDetection = () => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const imageRef = useRef<HTMLImageElement | null>(null);
+  const fileNameRef = useRef<string>('');
+  const recordedVersionRef = useRef(0);
   const streamRef = useRef<MediaStream | null>(null);
   const rafRef = useRef<number | null>(null);
   const minScoreRef = useRef(minScore);
@@ -118,7 +121,7 @@ const ObjectDetection = () => {
   }, [initModel]);
 
   // Распознавание загруженного изображения
-  const detectImage = useCallback(async () => {
+  const detectImage = useCallback(async (record: boolean) => {
     const model = modelRef.current;
     const img = imageRef.current;
     const canvas = canvasRef.current;
@@ -135,8 +138,20 @@ const ObjectDetection = () => {
     try {
       const started = performance.now();
       const raw = await model.detect(canvas, 30, minScoreRef.current);
-      setInferenceMs(Math.round(performance.now() - started));
+      const ms = Math.round(performance.now() - started);
+      setInferenceMs(ms);
       const result = toDetections(raw);
+      if (record) {
+        const counts: Record<string, number> = {};
+        result.forEach((d) => (counts[d.label] = (counts[d.label] || 0) + 1));
+        addToHistory({
+          source: 'image',
+          fileName: fileNameRef.current,
+          counts,
+          avgScore: result.length ? result.reduce((a, d) => a + d.score, 0) / result.length : 0,
+          inferenceMs: ms,
+        });
+      }
       setDetections(result);
       drawBoxes(ctx, result);
     } catch (err) {
@@ -159,6 +174,7 @@ const ObjectDetection = () => {
         return;
       }
       setError('');
+      fileNameRef.current = file.name;
       const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
@@ -178,7 +194,12 @@ const ObjectDetection = () => {
 
   // Прогон при новой картинке и при смене порога уверенности
   useEffect(() => {
-    if (mode === 'upload' && hasImage && modelStatus === 'ready') void detectImage();
+    if (mode === 'upload' && hasImage && modelStatus === 'ready') {
+      // В историю пишем только новую картинку, а не перерасчёт при движении ползунка
+      const isNew = recordedVersionRef.current !== imageVersion;
+      recordedVersionRef.current = imageVersion;
+      void detectImage(isNew);
+    }
   }, [imageVersion, minScore, mode, hasImage, modelStatus, detectImage]);
 
   // ===== Камера =====
@@ -308,14 +329,14 @@ const ObjectDetection = () => {
               className={`tabButton ${mode === 'upload' ? 'active' : ''}`}
               onClick={() => switchMode('upload')}
             >
-              📁 {t('detection.uploadTab')}
+              {t('detection.uploadTab')}
             </button>
             <button
               className={`tabButton ${mode === 'camera' ? 'active' : ''}`}
               onClick={() => switchMode('camera')}
               disabled={modelStatus !== 'ready'}
             >
-              📷 {t('detection.cameraTab')}
+              {t('detection.cameraTab')}
             </button>
           </div>
 

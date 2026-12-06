@@ -1,32 +1,99 @@
+/* ===== Тема VISIO: тёмная, карточки со скруглениями ===== */
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --bg: #0b0c0e;
+  --bg-soft: #111215;
+  --card: #18191c;
+  --card-hover: #1e1f23;
+  --card-2: #222327;
+  --border: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --text: #f4f5f7;
+  --muted: #8b8e96;
+  --muted-2: #5d6068;
+  --accent: #8fc3ff;
+  --accent-strong: #4f9dff;
+  --success: #4ade80;
+  --danger: #f87171;
+  --radius-lg: 22px;
+  --radius: 16px;
+  --radius-sm: 12px;
+  --pill: 999px;
+
+  /* Цвета классов и графиков */
+  --c1: #7cc4ff;
+  --c2: #f0a6ff;
+  --c3: #9be3c2;
+  --c4: #ffd38a;
+  --c5: #b9b6ff;
+
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
   font-weight: 400;
-
-  color-scheme: light;
-  color: #111827;
-  background-color: #f3f4f6;
-
+  color-scheme: dark;
+  color: var(--text);
+  background-color: var(--bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* тело без отступов и без ограничений */
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  padding: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #f3f4f6;
+  background:
+    radial-gradient(1200px 600px at 50% -200px, rgba(79, 157, 255, 0.12), transparent 70%),
+    var(--bg);
+  background-attachment: fixed;
   overflow-x: hidden;
 }
 
-/* корень на всю ширину/высоту */
 #root {
   width: 100%;
   min-height: 100vh;
-  margin: 0;
-  padding: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button {
+  font-family: inherit;
+}
+
+input,
+select,
+textarea {
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgba(143, 195, 255, 0.3);
+}
+
+/* Тонкий скроллбар */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
 }

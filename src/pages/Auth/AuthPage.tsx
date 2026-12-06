@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Auth from '../../components/Auth/Auth';
 import { useTranslation } from 'react-i18next';
 import styles from './Auth.module.css';
+import { AuthAside } from './AuthAside';
 
 interface AuthPageProps {
   onLogin: (user: User, token: string) => void;
@@ -25,35 +26,7 @@ export const AuthPage = ({ onLogin, onGuest }: AuthPageProps) => {
 
   return (
     <div className={styles.page}>
-      {/* Левая часть - информационный блок */}
-      <div className={styles.left}>
-        <div className={styles.sidebarContent}>
-          <h1 className={styles.logo}>VISIO</h1>
-          <p className={styles.tagline}>БУДУЩЕЕ ЗА НАМИ</p>
-
-          <ul className={styles.features}>
-            <li>Безопасный доступ к панели управления</li>
-            <li>Мощные инструменты аналитики</li>
-            <li>Простое управление пользователями</li>
-            <li>Интуитивный интерфейс</li>
-            <li>Реальное время обновления данных</li>
-            <li>Поддержка 24/7</li>
-          </ul>
-
-          <div className={styles.testimonial}>
-            <div className={styles.testimonialContent}>
-              «Лучшая админ‑панель, которую я использовал. Экономит часы работы ежедневно.»
-            </div>
-            <div className={styles.testimonialAuthor}>
-              <div className={styles.authorAvatar}>АС</div>
-              <div className={styles.authorInfo}>
-                <div className={styles.authorName}>Анатолий Сандаровский</div>
-                <div className={styles.authorRole}>БВТ2304</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+      <AuthAside />
 
       {/* Правая часть - форма авторизации */}
       <div className={styles.right}>

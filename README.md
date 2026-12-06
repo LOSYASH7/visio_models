@@ -6,17 +6,23 @@ The app also has sign-in and sign-up, a user profile and a documents section tha
 
 ![Dashboard](docs/dashboard.png)
 
+| Sign in | Documents |
+|---|---|
+| ![Sign in](docs/login.png) | ![Documents](docs/documents.png) |
+
 <!-- Add a screenshot of the detection page made with your own photo: docs/detection.png -->
 <!-- ![Object detection](docs/detection.png) -->
 
 ## Features
 
 - **Object detection in the browser**: COCO-SSD model (80 classes) on TensorFlow.js, colored boxes with labels and confidence, a summary by class, inference time and a confidence threshold slider.
+- **Dashboard with real stats**: every detection is saved to local history, and the home page shows objects found, top classes, detections by day, average confidence and speed.
 - **Photo or live camera**: pick a file or drag and drop it, or detect objects on every webcam frame.
 - **Guest mode**: "Try demo without signing up" opens the dashboard with no backend; documents show demo data.
 - **Auth**: sign-in and sign-up with JWT, protected routes.
 - **Documents**: search, filters, sorting and pagination stored in the URL, file upload and download.
-- **Two languages**: English and Russian (i18next), detected from the browser.
+- **Two languages**: English and Russian (i18next), detected from the browser and switchable in the header.
+- **Dark UI**: card-based layout with top navigation, works on desktop and mobile.
 - **Desktop app**: Electron wrapper with its own title bar (work in progress).
 
 ## Tech stack
@@ -76,9 +82,11 @@ src/
   api/              # REST clients (auth, documents) and demo data
   components/
     dashboard/ObjectDetection/   # detection page: model, camera, drawing
+    ui/Icons.tsx                 # SVG icon set
     Auth/ Profile/ titlebar/     # forms, profile, Electron title bar
   config/           # API URL and storage keys
-  pages/            # Auth, Dashboard, Documents
+  pages/            # Auth, Dashboard (home cards), Documents
+  utils/            # token helpers, detection history and stats
   i18n/             # i18next setup
 public/locales/     # en / ru translations
 electron/           # Electron main and preload
@@ -87,7 +95,6 @@ electron/           # Electron main and preload
 ## Plans
 
 - [ ] Fix the Electron production build (contextBridge, load `dist/` instead of the dev server)
-- [ ] Restyle the documents table to match the dashboard
 - [ ] Analytics page: detection history and stats
 - [ ] Swap COCO-SSD for a YOLO model exported to TensorFlow.js
 
